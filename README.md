@@ -26,23 +26,6 @@ After the agents complete their independent analyses, a **Synthesizer Agent** co
 
 https://github.com/user-attachments/assets/23585eb3-4665-4f87-8b48-9ee7def5e59e
 
-
-
----
-
-## Key Features
-
-- Multi-agent reasoning pipeline
-- Three book-inspired expert agents
-- Final synthesis stage for balanced recommendations
-- Single-agent vs multi-agent comparison
-- Built-in real-life conflict scenarios
-- Custom scenario input support
-- Interactive Gradio web interface
-- Groq API integration using `llama-3.3-70b-versatile`
-- Retry handling for API rate limits
-- Clear, structured output for easier interpretation
-
 ---
 
 ## System Architecture
@@ -81,45 +64,6 @@ The architecture follows an **independent processing + synthesis** pattern:
 
 ---
 
-## How It Works
-
-### 1. User Provides a Scenario
-
-The user either selects a preset scenario or writes a custom one.
-
-Example:
-
-```text
-My close friend feels ignored because I have been too busy to reply. I became defensive and now she stopped talking to me. What should I do?
-```
-
-### 2. Each Agent Analyzes the Scenario
-
-The system sends the same scenario to each agent with a different system prompt.
-
-Each agent produces a structured response based on its assigned reasoning style.
-
-### 3. Synthesizer Combines the Responses
-
-The synthesizer reviews all agent outputs and produces:
-
-- Common themes
-- Unique insights
-- Resolved contradictions
-- Final actionable recommendation
-
-### 4. System Compares Single-Agent and Multi-Agent Outputs
-
-The notebook also runs a single-agent baseline and compares it with the multi-agent result in terms of:
-
-- Depth
-- Bias
-- Practicality
-- Blind spots
-- Overall verdict
-
----
-
 ## Project Structure
 
 Main notebook sections:
@@ -133,24 +77,6 @@ Task 3  - Multi-Agent Pipeline
 Task 4  - Experiment and Compare
 Task 4  - Interactive Gradio App
 ```
-
----
-
-## Requirements
-
-The notebook requires the following Python packages:
-
-```bash
-pip install groq gradio
-```
-
-Main technologies:
-
-- Python
-- Google Colab
-- Groq API
-- LLaMA 3.3 70B Versatile
-- Gradio
 
 ---
 
@@ -199,42 +125,6 @@ MODEL = "llama-3.3-70b-versatile"
 
 ---
 
-## Running the Notebook
-
-Run the notebook cells in order:
-
-1. Install dependencies.
-2. Set up the Groq API client.
-3. Load the predefined scenarios.
-4. Define the agents.
-5. Run the multi-agent pipeline.
-6. Compare single-agent and multi-agent outputs.
-7. Launch the Gradio app.
-
----
-
-## Using the Gradio Interface
-
-The notebook includes an interactive Gradio app.
-
-Users can:
-
-- Select a preset scenario.
-- Type their own scenario.
-- Run multi-agent analysis.
-- View single-agent output.
-- Compare both outputs.
-
-To launch the app, run:
-
-```python
-app.launch(share=True)
-```
-
-Gradio will generate a public shareable link for testing and demonstration.
-
----
-
 ## Example Scenarios
 
 The notebook includes three built-in scenarios:
@@ -252,35 +142,6 @@ Users can also enter their own custom scenario.
 
 ---
 
-## Output Format
-
-### Multi-Agent Output
-
-The multi-agent output includes:
-
-```text
-Agent 1 Analysis
-Agent 2 Analysis
-Agent 3 Analysis
-Synthesized Final Recommendation
-```
-
-### Synthesizer Output
-
-The synthesizer follows this structure:
-
-```text
-COMMON THEMES:
-- Shared insights across all agents
-
-UNIQUE INSIGHTS:
-- Special contribution from each agent
-
-FINAL RECOMMENDATION:
-- Clear, practical advice the user can follow immediately
-```
-
----
 
 ## Single-Agent vs Multi-Agent Comparison
 
@@ -326,52 +187,3 @@ Write the scenario here.
 """
 ```
 
-### Change the Model
-
-Update the model variable:
-
-```python
-MODEL = "llama-3.3-70b-versatile"
-```
-
-You can replace it with another Groq-supported model if needed.
-
----
-
-## Troubleshooting
-
-### API Key Not Found
-
-Make sure the Colab secret is named exactly:
-
-```text
-GROQ_API_KEY
-```
-
-Also confirm that notebook access is enabled.
-
-### Rate Limit Errors
-
-The notebook includes retry logic for rate limits. If the API limit is reached, the system waits and retries automatically.
-
-### Gradio Link Does Not Open
-
-Try rerunning the Gradio launch cell:
-
-```python
-app.launch(share=True)
-```
-
-If the issue continues, restart the Colab runtime and run the notebook again.
-
-### Empty Output
-
-Check that:
-
-- The Groq API key is valid.
-- The selected scenario is not empty.
-- The model name is correct.
-- Internet access is available in the Colab runtime.
-
-
----
